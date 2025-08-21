@@ -10,7 +10,6 @@ import {
   PencilIcon
 } from '@heroicons/react/24/outline';
 
-// Base Node Component with inline editing
 const BaseNode = ({ 
   data, 
   id, 
@@ -59,11 +58,10 @@ const BaseNode = ({
 
   return (
     <div className={`
-      relative min-w-[200px] max-w-[300px] rounded-xl shadow-lg border-2 
+      relative min-w-[160px] sm:min-w-[200px] max-w-[250px] sm:max-w-[300px] rounded-xl shadow-lg border-2 
       ${bgColor} ${borderColor} transition-all duration-200 hover:shadow-xl
       group
     `}>
-      {/* Handles */}
       <Handle
         type="target"
         position={Position.Top}
@@ -75,7 +73,6 @@ const BaseNode = ({
         className="w-3 h-3 !bg-blue-500 !border-2 !border-white"
       />
 
-      {/* Header */}
       <div className="flex items-center gap-2 p-3 pb-2">
         <Icon className={`w-5 h-5 ${iconColor} flex-shrink-0`} />
         {isEditing ? (
@@ -98,7 +95,6 @@ const BaseNode = ({
         )}
       </div>
 
-      {/* Content */}
       {(content || data.showContent !== false) && (
         <div className="px-3 pb-3">
           <textarea
@@ -113,7 +109,6 @@ const BaseNode = ({
         </div>
       )}
 
-      {/* Node Type Badge */}
       <div className="absolute -top-2 -right-2 bg-white rounded-full p-1 shadow-md border">
         <div className={`w-2 h-2 rounded-full ${bgColor.replace('bg-', 'bg-').replace('-50', '-400')}`}></div>
       </div>
@@ -121,7 +116,6 @@ const BaseNode = ({
   );
 };
 
-// Specific Node Types
 export const StartNode = (props) => (
   <BaseNode
     {...props}
@@ -189,7 +183,6 @@ export const ActionNode = (props) => (
   />
 );
 
-// Node types mapping
 export const nodeTypes = {
   start: StartNode,
   message: MessageNode,

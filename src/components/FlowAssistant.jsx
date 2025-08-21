@@ -22,7 +22,7 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "👋 Hi! I'm your AI assistant. I can help you build flows with natural language commands. Try saying 'Add a welcome node' or click a suggestion below!",
+      text: "👋 Hi! I'm your AI assistant. Try saying 'Add a welcome node' or click a suggestion below!",
       timestamp: new Date().toISOString()
     }
   ]);
@@ -32,7 +32,6 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
   const inputRef = useRef(null);
   const messagesEndRef = useRef(null);
 
-  // Auto-scroll to bottom when new messages arrive
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -68,18 +67,36 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
     setMessages(prev => [...prev, userMessage]);
     setShowSuggestions(false);
     
-    // Send command to parent component
-    if (onCommand) {
-      onCommand(input.trim());
-    }
+    const command = input.trim().toLowerCase();
+    const isSimpleCommand = 
+      command.includes('add') ||
+      command.includes('delete') ||
+      command.includes('remove') ||
+      command.includes('save') ||
+      command.includes('load') ||
+      command.includes('animate') ||
+      command.includes('play') ||
+      command.includes('undo') ||
+      command.includes('redo') ||
+      command.includes('summary') ||
+      command.includes('summarize');
 
-    setInput("");
-    setIsTyping(true);
-    
-    // Simulate AI thinking
-    setTimeout(() => {
-      setIsTyping(false);
-    }, 1000);
+    if (isSimpleCommand) {
+      if (onCommand) {
+        onCommand(input.trim());
+      }
+      setInput("");
+    } else {
+      setIsTyping(true);
+      if (onCommand) {
+        onCommand(input.trim());
+      }
+      setInput("");
+      
+      setTimeout(() => {
+        setIsTyping(false);
+      }, 500);
+    }
   };
 
   const handleKeyPress = (e) => {
@@ -96,7 +113,6 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
   };
 
   const formatTimestamp = (timestamp) => {
-    // Use a consistent format to avoid hydration mismatch
     const date = new Date(timestamp);
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
@@ -104,8 +120,7 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
   };
 
   return (
-    <div className="w-1/3 bg-gradient-to-b from-gray-50 to-white border-l border-gray-200 flex flex-col shadow-lg">
-      {/* Header */}
+    <div className="w-full lg:w-1/3 h-1/2 lg:h-full bg-gradient-to-b from-gray-50 to-white border-t lg:border-t-0 lg:border-l border-gray-200 flex flex-col shadow-lg">
       <div className="p-4 border-b border-gray-200 bg-white">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-blue-100 rounded-lg">
@@ -113,12 +128,11 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
           </div>
           <div>
             <h2 className="text-lg font-bold text-gray-800">AI Assistant</h2>
-            <p className="text-sm text-gray-500">Natural language flow builder</p>
+            <p className="text-sm text-gray-500">Flow Builder</p>
           </div>
         </div>
       </div>
 
-      {/* Chat Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.map((msg, i) => (
           <div
@@ -149,7 +163,6 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
           </div>
         ))}
 
-        {/* Typing Indicator */}
         {isTyping && (
           <div className="flex justify-start">
             <div className="bg-gray-100 border rounded-2xl px-4 py-3">
@@ -168,7 +181,6 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Suggestions */}
       {showSuggestions && messages.length <= 1 && (
         <div className="px-4 pb-4">
           <div className="flex items-center gap-2 mb-3">
@@ -192,7 +204,6 @@ export default function AiAssistant({ onCommand, aiResponse, clearResponse }) {
         </div>
       )}
 
-      {/* Input Area */}
       <div className="p-4 border-t border-gray-200 bg-white">
         <div className="flex gap-3">
           <div className="flex-1 relative">
