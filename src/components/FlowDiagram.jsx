@@ -377,7 +377,7 @@ function FlowCanvasInner({ onFlowChange, aiCommands, onAiResponse }) {
             <button
               key={template.type}
               onClick={() => addNode(template.type)}
-              className="flex items-center gap-1 px-3 py-2 text-sm bg-gray-50 hover:bg-blue-50 hover:text-blue-600 rounded-md transition-colors"
+              className="flex items-center gap-1 px-3 py-2 text-gray-900 text-sm bg-gray-50 hover:bg-blue-50 hover:text-blue-600 rounded-md transition-colors"
               title={`Add ${template.label}`}
             >
               <span>{template.icon}</span>
@@ -455,7 +455,7 @@ function FlowCanvasInner({ onFlowChange, aiCommands, onAiResponse }) {
               {versions.slice(-3).reverse().map((version) => (
                 <div
                   key={version.id}
-                  className="text-xs p-2 bg-gray-50 rounded cursor-pointer hover:bg-blue-50"
+                  className="text-xs p-2 bg-gray-50 rounded cursor-pointer hover:bg-blue-50 text-gray-300"
                   onClick={() => {
                     setNodes(version.data.nodes);
                     setEdges(version.data.edges);

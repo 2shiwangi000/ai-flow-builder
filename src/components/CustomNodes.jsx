@@ -85,7 +85,7 @@ const BaseNode = ({
             onChange={(e) => setLabel(e.target.value)}
             onBlur={handleLabelSubmit}
             onKeyDown={handleKeyPress}
-            className="flex-1 text-sm font-semibold bg-transparent border-none outline-none focus:ring-2 focus:ring-blue-500 rounded px-1"
+            className="flex-1 text-sm text-gray-800 font-semibold bg-transparent border-none outline-none focus:ring-2 focus:ring-blue-500 rounded px-1"
           />
         ) : (
           <div 
